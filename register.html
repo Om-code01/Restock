@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Restock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section class="hero light-section" style="min-height: 100vh;">
+        <div style="max-width: 400px; width: 100%;">
+            <h1 style="text-align: center;">Create Account</h1>
+            <p class="subtitle" style="text-align: center;">Join millions of users</p>
+            
+            <div class="account-card" style="margin: 30px 0;">
+                <input type="text" id="name" placeholder="Full Name" style="width: 100%; padding: 15px; margin: 10px 0; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff; font-size: 1rem;">
+                <input type="email" id="email" placeholder="Email" style="width: 100%; padding: 15px; margin: 10px 0; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff; font-size: 1rem;">
+                <input type="password" id="password" placeholder="Password" style="width: 100%; padding: 15px; margin: 10px 0; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff; font-size: 1rem;">
+                <button class="btn-primary" onclick="handleRegister()" style="width: 100%; margin-top: 20px;">Register</button>
+                <p id="message" style="margin-top: 15px; text-align: center;"></p>
+            </div>
+
+            <p style="text-align: center; margin-top: 20px;">
+                Already have an account? <a href="login.html" style="color: #0066ff;">Login here</a>
+            </p>
+        </div>
+    </section>
+
+    <script src="api.js"></script>
+    <script>
+        async function handleRegister() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const message = document.getElementById('message');
+
+            if (!name || !email || !password) {
+                message.style.color = '#ff6b6b';
+                message.textContent = 'Please fill all fields';
+                return;
+            }
+
+            try {
+                const result = await register(email, password, name);
+                if (result.success) {
+                    message.style.color = '#4ade80';
+                    message.textContent = 'Registration successful! Redirecting...';
+                    setTimeout(() => window.location.href = 'login.html', 1500);
+                } else {
+                    message.style.color = '#ff6b6b';
+                    message.textContent = result.error || 'Registration failed';
+                }
+            } catch (error) {
+                message.style.color = '#ff6b6b';
+                message.textContent = 'Server error. Make sure backend is running.';
+            }
+        }
+    </script>
+</body>
+</html>

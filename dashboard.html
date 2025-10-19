@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Restock</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Restock</div>
+        <div class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#">Cards</a>
+            <a href="#">Payments</a>
+            <a href="#">Analytics</a>
+        </div>
+        <div class="nav-user" onclick="logout()">Logout</div>
+    </nav>
+
+    <main class="dashboard">
+        <section class="hero-dashboard">
+            <div class="balance-card">
+                <div class="card-header">
+                    <span class="account-type" id="userName">Loading...</span>
+                    <span class="card-menu">⋯</span>
+                </div>
+                <div class="balance-amount" id="balance">£0.00</div>
+                <div class="balance-change">Personal Account</div>
+            </div>
+
+            <div class="quick-actions">
+                <button class="action-btn">
+                    <span class="action-icon">↑</span>
+                    <span>Send</span>
+                </button>
+                <button class="action-btn">
+                    <span class="action-icon">↓</span>
+                    <span>Request</span>
+                </button>
+                <button class="action-btn">
+                    <span class="action-icon">+</span>
+                    <span>Add Money</span>
+                </button>
+                <button class="action-btn">
+                    <span class="action-icon">⇄</span>
+                    <span>Exchange</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="transactions-section">
+            <div class="section-header">
+                <h2>Recent Transactions</h2>
+                <a href="#" class="view-all">View all →</a>
+            </div>
+            <div class="transactions-list" id="transactionsList">
+                <div class="transaction-item">
+                    <div class="transaction-icon">💼</div>
+                    <div class="transaction-details">
+                        <div class="transaction-name">Salary Payment</div>
+                        <div class="transaction-date">Today, 11:28</div>
+                    </div>
+                    <div class="transaction-amount positive">+£2,550.00</div>
+                </div>
+                <div class="transaction-item">
+                    <div class="transaction-icon">🏠</div>
+                    <div class="transaction-details">
+                        <div class="transaction-name">House Bills</div>
+                        <div class="transaction-date">Yesterday, 14:32</div>
+                    </div>
+                    <div class="transaction-amount negative">-£225.00</div>
+                </div>
+                <div class="transaction-item">
+                    <div class="transaction-icon">☕</div>
+                    <div class="transaction-details">
+                        <div class="transaction-name">Coffee Shop</div>
+                        <div class="transaction-date">Yesterday, 09:15</div>
+                    </div>
+                    <div class="transaction-amount negative">-£4.50</div>
+                </div>
+                <div class="transaction-item">
+                    <div class="transaction-icon">🛒</div>
+                    <div class="transaction-details">
+                        <div class="transaction-name">Grocery Store</div>
+                        <div class="transaction-date">2 days ago</div>
+                    </div>
+                    <div class="transaction-amount negative">-£87.32</div>
+                </div>
+                <div class="transaction-item">
+                    <div class="transaction-icon">🎬</div>
+                    <div class="transaction-details">
+                        <div class="transaction-name">Netflix Subscription</div>
+                        <div class="transaction-date">3 days ago</div>
+                    </div>
+                    <div class="transaction-amount negative">-£15.99</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cards-section">
+            <div class="section-header">
+                <h2>Your Cards</h2>
+                <a href="#" class="view-all">Manage →</a>
+            </div>
+            <div class="cards-grid">
+                <div class="card-item">
+                    <div class="card-visual">
+                        <div class="card-chip">💳</div>
+                        <div class="card-number">•••• 4829</div>
+                        <div class="card-name">Personal Card</div>
+                    </div>
+                </div>
+                <div class="card-item virtual">
+                    <div class="card-visual">
+                        <div class="card-chip">📱</div>
+                        <div class="card-number">•••• 7392</div>
+                        <div class="card-name">Virtual Card</div>
+                    </div>
+                </div>
+                <div class="card-item add-card">
+                    <div class="add-icon">+</div>
+                    <div class="add-text">Add New Card</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="api.js"></script>
+    <script>
+        // Check if user is logged in
+        const userId = localStorage.getItem('userId');
+        const userName = localStorage.getItem('userName');
+        
+        if (!userId) {
+            window.location.href = 'login.html';
+        }
+
+        // Display user name
+        document.getElementById('userName').textContent = userName || 'User';
+
+        // Load account data
+        async function loadDashboard() {
+            try {
+                const accounts = await getAccounts(userId);
+                if (accounts.length > 0) {
+                    const account = accounts[0];
+                    document.getElementById('balance').textContent = `£${account.balance.toFixed(2)}`;
+                    
+                    // Load transactions
+                    const transactions = await getTransactions(account.id);
+                    displayTransactions(transactions);
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        // Display transactions
+        function displayTransactions(transactions) {
+            const list = document.getElementById('transactionsList');
+            if (transactions.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: #999;">No transactions yet</p>';
+                return;
+            }
+            
+            list.innerHTML = transactions.map(t => `
+                <div class="transaction-item">
+                    <div class="transaction-icon">${t.type === 'credit' ? '💼' : '🛒'}</div>
+                    <div class="transaction-details">
+                        <div class="transaction-name">${t.description || 'Transaction'}</div>
+                        <div class="transaction-date">${new Date(t.date).toLocaleDateString()}</div>
+                    </div>
+                    <div class="transaction-amount ${t.type === 'credit' ? 'positive' : 'negative'}">
+                        ${t.type === 'credit' ? '+' : '-'}£${Math.abs(t.amount).toFixed(2)}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+
+        // Load dashboard on page load
+        loadDashboard();
+    </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character encoding for the webpage -->
+    <meta charset="UTF-8">
+    <!-- Makes website responsive on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page title shown in browser tab -->
+    <title>Om's Web Helps Change the way you money</title>
+    <!-- Link to external CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation bar - fixed at top of page -->
+    <nav class="navbar">
+        <!-- Logo/Brand name - clicks to home -->
+        <a href="#home" class="nav-logo">Restock</a>
+        <!-- Navigation menu links -->
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#personal">Personal</a></li>
+            <li><a href="#savings">Savings</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#plans">Plans</a></li>
+            <li><a href="#download">Download</a></li>
+        </ul>
+        <!-- Login/Register dropdown -->
+        <div class="auth-dropdown">
+            <button class="btn-nav" onclick="toggleAuthMenu()">Account ▼</button>
+            <div class="auth-menu" id="authMenu">
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+                <a href="#" onclick="adminAccess(event)">Admin</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section - Main landing section with account preview -->
+    <section id="home" class="hero light-section">
+        <!-- Background image for hero section -->
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80" alt="Hero" class="hero-bg">
+        <div class="hero-content">
+            <!-- Main headline -->
+            <h1>Change the way you money.</h1>
+            <!-- Subtitle description -->
+            <p class="subtitle" style="text-align: left; margin-bottom: 50px;">
+                Home or away, local or global — move freely between countries and currencies. Sign up for free, in a tap.
+            </p>
+            <!-- Account balance card preview -->
+            <div class="account-card">
+                <div class="hero-card-inner">
+                    <!-- Left side: Account balance -->
+                    <div>
+                        <p class="balance">£6,012</p>
+                        <p class="label">Personal</p>
+                    </div>
+                    <!-- Right side: Recent transaction -->
+                    <div>
+                        <p class="transaction">+£2,550</p>
+                        <p class="label">Salary, Today, 11:28</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Primary action button -->
+            <button class="btn-primary">Download the app</button>
+        </div>
+    </section>
+
+    <!-- Salary Section - Shows different account examples -->
+    <section id="personal" class="salary-section light-section">
+        <h2>Your salary, reimagined</h2>
+        <p class="subtitle">Spend smartly, send quickly, sort your salary automatically, and watch your savings grow — all with Revolut.</p>
+        <!-- Grid of user account cards -->
+        <div class="users-grid">
+            <!-- Card 1: Euro account -->
+            <div class="user-card">
+                <div class="account">€3,126</div>
+                <p>Coffee in Paris -€3.25</p>
+            </div>
+            <!-- Card 2: Pound account -->
+            <div class="user-card">
+                <div class="account">£6,012</div>
+                <p>Salary +£2,550</p>
+            </div>
+            <!-- Card 3: Bills account -->
+            <div class="user-card">
+                <div class="account">£2,350</div>
+                <p>House bills -£225</p>
+            </div>
+        </div>
+        <button class="btn-primary">Move your salary</button>
+    </section>
+
+    <!-- Trust Section - Shows awards and achievements -->
+    <section id="about" class="trust-section light-section">
+        <h2>Join 60+ million customers worldwide and 11+ million in the UK</h2>
+        <!-- Grid displaying awards and ratings -->
+        <div class="awards-grid">
+            <div class="award">
+                <div class="award-icon">📱</div>
+                <p>#3 most downloaded finance app</p>
+            </div>
+            <div class="award">
+                <div class="award-icon">⭐</div>
+                <p>Trustpilot 4.6/5</p>
+            </div>
+            <div class="award">
+                <div class="award-icon">🏆</div>
+                <p>Best International Payments Provider 2025</p>
+            </div>
+            <div class="award">
+                <div class="award-icon">📲</div>
+                <p>Best Consumer Banking Mobile App 2025</p>
+            </div>
+            <div class="award">
+                <div class="award-icon">🥇</div>
+                <p>Customer Satisfaction Gold</p>
+            </div>
+            <div class="award">
+                <div class="award-icon">🛡️</div>
+                <p>Consumer Guardian Badge 2025</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="virtual-cards">
+        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1200&q=80" alt="Virtual Cards" class="section-bg">
+        <div class="content">
+            <h2>Go virtual</h2>
+            <p class="subtitle">Create and add virtual cards to Apple or Google Wallet to start paying right away.</p>
+            <button class="btn-primary">Create a card</button>
+        </div>
+    </section>
+
+    <section id="savings" class="savings-section light-section">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80" alt="Savings" class="section-bg">
+        <div class="content">
+            <h2>Life, meet savings</h2>
+            <p class="subtitle">Grow your money with up to 4.5% AER/Gross (variable) interest rate on Savings, paid every day.</p>
+            <button class="btn-primary">Explore Savings</button>
+            <div class="account-card">
+                <div class="hero-card-inner" style="align-items: center;">
+                    <div>
+                        <p class="balance">£1,326</p>
+                        <p class="label">Savings Balance</p>
+                    </div>
+                    <div style="font-size: 2rem;">+</div> 
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn-secondary">Adventure</button>
+                <button class="btn-secondary">Wedding</button>
+                <button class="btn-secondary">Moving</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="security-section light-section" style="flex-direction: row; text-align: left; justify-content: space-around;">
+        <div class="content" style="text-align: left;">
+            <h2>Your money's safe space</h2>
+            <p class="subtitle" style="text-align: left;">With Revolut Secure, you're entering a new era of money security — where our proactive, purpose-built defences and team of fraud specialists help protect every account, 24/7.</p>
+            <button class="btn-primary">Learn more</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=600&q=80" alt="Security Shield" class="security-img">
+    </section>
+
+    <section class="stocks-section">
+        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80" alt="Stocks" class="section-bg">
+        <div class="content">
+            <h2>Explore 2,500+ stocks</h2>
+            <p class="subtitle">From Apple to Zoom, invest in some of the biggest and most influential companies in the world, commission-free within your monthly allowance.
+                <br><small>Other fees may apply. Capital at risk.</small>
+            </p>
+            <div class="btn-group">
+                <button class="btn-secondary">Stocks</button>
+                <button class="btn-secondary">Commodities</button>
+            </div>
+            <button class="btn-primary">Try it out</button>
+        </div>
+    </section>
+
+    <!-- Plans Section - Pricing plans display -->
+    <section id="plans" class="plans-section light-section">
+        <h2>Choose your plan</h2>
+        <!-- Grid of pricing plan cards -->
+        <div class="plans-grid">
+            <div class="plan-card">
+                <h3>Standard</h3>
+                <p class="price">Free</p>
+                <p>For the financial basics — everything you need for better money management in one place. Sending money abroad or sticking to a budget has never been easier.</p>
+                <div style="font-size: 1.5rem; margin-top: 20px;">&rarr;</div>
+            </div>
+            <div class="plan-card">
+                <h3>Plus</h3>
+                <p class="price">£3.99<span>/month</span></p>
+                <p>For the smart spender — access additional benefits like better limits for spending abroad and insurance for your purchases, on our affordable paid plan.</p>
+                <div style="font-size: 1.5rem; margin-top: 20px;">&rarr;</div>
+            </div>
+            <div class="plan-card featured">
+                <span class="badge">Popular</span>
+                <h3>Premium</h3>
+                <p class="price">£7.99<span>/month</span></p>
+                <p>For elevating every day — access exclusive subscriptions, better savings rates, and exchange unlimited amounts of money.</p>
+                <div style="font-size: 1.5rem; margin-top: 20px;">&rarr;</div>
+            </div>
+            <div class="plan-card">
+                <h3>Metal</h3>
+                <p class="price">£14.99<span>/month</span></p>
+                <p>For the global travellers and traders — relax with travel insurance, enjoy enhanced limits, and subscriptions worth £2,100 annually.</p>
+                <div style="font-size: 1.5rem; margin-top: 20px;">&rarr;</div>
+            </div>
+            <div class="plan-card">
+                <h3>Ultra</h3>
+                <p class="price">£45<span>/month</span></p>
+                <p>For those seeking the best of Revolut — get exceptional benefits like unlimited airport lounge access, monthly global data, partner subscriptions, and cancellation cover.</p>
+                <div style="font-size: 1.5rem; margin-top: 20px;">&rarr;</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" class="download-section light-section">
+        <h2>Join the 60+ million using Revolut</h2>
+        <button class="btn-primary">Download the app</button>
+    </section>
+
+    <!-- Footer - Bottom section with links -->
+    <footer>
+        <!-- Footer navigation links organized in columns -->
+        <div class="footer-links">
+            <div>
+                <a href="#">Help</a>
+                <a href="#">System Status</a>
+                <a href="#">Help Centre</a>
+                <a href="#">Developers API</a>
+                <a href="#">Site Map</a>
+            </div>
+            <div>
+                <a href="#">Security & Protection</a>
+                <a href="#">How We Protect Your Money</a>
+                <a href="#">Report Lost Device</a>
+                <a href="#">Learn About Fraud & Scams</a>
+                <a href="#">Security Bugs</a>
+            </div>
+            <div>
+                <a href="#">Plans</a>
+                <a href="#">Standard</a>
+                <a href="#">Plus</a>
+                <a href="#">Premium</a>
+                <a href="#">Metal</a>
+                <a href="#">Ultra</a>
+            </div>
+            <div>
+                <a href="#">Global Finances</a>
+                <a href="#">Personal Account</a>
+                <a href="#">International Transfers</a>
+                <a href="#">ESIM Data Plans</a>
+                <a href="#">Savings Account</a>
+            </div>
+            <div>
+                <a href="#">Accounts</a>
+                <a href="#">Joint Account</a>
+                <a href="#">Professional Account</a>
+                <a href="#">Donations</a>
+                <a href="#">Parents and guardians</a>
+            </div>
+            <div>
+                <a href="#">Smart Spending</a>
+                <a href="#">Send & Receive</a>
+                <a href="#">Revolut Pay</a>
+                <a href="#">Money Management</a>
+                <a href="#">Linked Accounts</a>
+                <a href="#">Revolut Points</a>
+            </div>
+        </div>
+        <p>&copy; 2025 Your Company</p>
+    </footer>
+
+    <!-- Script to hide/show navbar on scroll -->
+    <script>
+        let lastScroll = 0;
+        const navbar = document.querySelector('.navbar');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll <= 0) {
+                navbar.style.transform = 'translateY(0)';
+                return;
+            }
+            
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                // Scrolling down - hide navbar
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                // Scrolling up - show navbar
+                navbar.style.transform = 'translateY(0)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Toggle auth dropdown menu
+        function toggleAuthMenu() {
+            const menu = document.getElementById('authMenu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Close dropdown when clicking outside
+        window.addEventListener('click', function(e) {
+            if (!e.target.matches('.btn-nav')) {
+                const menu = document.getElementById('authMenu');
+                if (menu.style.display === 'block') {
+                    menu.style.display = 'none';
+                }
+            }
+        });
+
+        // Admin access with password
+        function adminAccess(e) {
+            e.preventDefault();
+            const password = prompt('Enter Admin Password:');
+            if (password === 'admin123') {
+                window.location.href = 'admin.html';
+            } else if (password !== null) {
+                alert('Incorrect password!');
+            }
+        }
+    </script>
+</body>
+</html>

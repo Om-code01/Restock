@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Restock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section class="hero light-section" style="min-height: 100vh; padding: 100px 20px;">
+        <div style="max-width: 1200px; width: 100%;">
+            <h1 style="text-align: center;">Admin Control Panel</h1>
+            <p class="subtitle" style="text-align: center;">Full User Management System</p>
+            
+            <!-- Stats Cards -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0;">
+                <div class="account-card" style="text-align: center;">
+                    <h3 style="font-size: 2rem; margin: 10px 0;" id="totalUsers">0</h3>
+                    <p style="color: #999;">Total Users</p>
+                </div>
+                <div class="account-card" style="text-align: center;">
+                    <h3 style="font-size: 2rem; margin: 10px 0;" id="totalAccounts">0</h3>
+                    <p style="color: #999;">Total Accounts</p>
+                </div>
+                <div class="account-card" style="text-align: center;">
+                    <h3 style="font-size: 2rem; margin: 10px 0;" id="totalTransactions">0</h3>
+                    <p style="color: #999;">Total Transactions</p>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="account-card" style="margin: 20px 0;">
+                <input type="text" id="searchInput" placeholder="Search by name or email..." onkeyup="filterUsers()" style="width: 100%; padding: 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff; font-size: 1rem;">
+            </div>
+            
+            <!-- Users List -->
+            <div class="account-card" style="margin: 30px 0;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="font-size: 1.5rem; margin: 0;">All Users</h2>
+                    <button class="btn-secondary" onclick="loadUsers()" style="padding: 8px 15px;">🔄 Refresh</button>
+                </div>
+                <div id="usersList" style="max-height: 600px; overflow-y: auto;">
+                    <p style="text-align: center; color: #999;">Loading...</p>
+                </div>
+            </div>
+
+            <button class="btn-secondary" onclick="window.location.href='index.html'" style="width: 100%;">← Back to Home</button>
+        </div>
+    </section>
+
+    <!-- User Details Modal -->
+    <div id="userModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; overflow-y: auto;">
+        <div style="max-width: 800px; margin: 50px auto; padding: 20px;">
+            <div class="account-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="margin: 0;">User Details</h2>
+                    <button class="btn-secondary" onclick="closeModal()" style="padding: 8px 15px;">✕ Close</button>
+                </div>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+        let allUsers = [];
+
+        // Load all users and stats
+        async function loadUsers() {
+            try {
+                const response = await fetch('http://localhost:5000/api/admin/users');
+                allUsers = await response.json();
+                
+                // Update stats
+                document.getElementById('totalUsers').textContent = allUsers.length;
+                
+                // Get total accounts and transactions
+                let totalAccounts = 0;
+                let totalTransactions = 0;
+                for (let user of allUsers) {
+                    const accResp = await fetch(`http://localhost:5000/api/accounts/${user.id}`);
+                    const accounts = await accResp.json();
+                    totalAccounts += accounts.length;
+                    
+                    for (let acc of accounts) {
+                        const transResp = await fetch(`http://localhost:5000/api/transactions/${acc.id}`);
+                        const trans = await transResp.json();
+                        totalTransactions += trans.length;
+                    }
+                }
+                document.getElementById('totalAccounts').textContent = totalAccounts;
+                document.getElementById('totalTransactions').textContent = totalTransactions;
+                
+                displayUsers(allUsers);
+            } catch (error) {
+                document.getElementById('usersList').innerHTML = '<p style="color: #ff6b6b;">Error loading users. Make sure server is running.</p>';
+            }
+        }
+
+        // Display users
+        function displayUsers(users) {
+            const list = document.getElementById('usersList');
+            if (users.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: #999;">No users found</p>';
+                return;
+            }
+            
+            list.innerHTML = users.map(user => `
+                <div style="padding: 15px; margin: 10px 0; background: rgba(255,255,255,0.05); border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                        <div style="flex: 1; min-width: 200px;">
+                            <strong style="font-size: 1.1rem;">${user.name}</strong>
+                            <p style="color: #999; margin: 5px 0;">${user.email}</p>
+                            <small style="color: #666;">ID: ${user.id} | Joined: ${new Date(user.created_at).toLocaleDateString()}</small>
+                        </div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="btn-secondary" onclick="viewUserDetails(${user.id})" style="padding: 8px 15px;">👁️ View</button>
+                            <button class="btn-secondary" onclick="editUser(${user.id}, '${user.name}', '${user.email}')" style="padding: 8px 15px;">✏️ Edit</button>
+                            <button class="btn-secondary" onclick="deleteUser(${user.id}, '${user.name}')" style="padding: 8px 15px; background: rgba(255,0,0,0.2); border-color: rgba(255,0,0,0.5);">🗑️ Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter users
+        function filterUsers() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = allUsers.filter(user => 
+                user.name.toLowerCase().includes(search) || 
+                user.email.toLowerCase().includes(search)
+            );
+            displayUsers(filtered);
+        }
+
+        // View user details
+        async function viewUserDetails(userId) {
+            try {
+                const user = allUsers.find(u => u.id === userId);
+                const accResp = await fetch(`http://localhost:5000/api/accounts/${userId}`);
+                const accounts = await accResp.json();
+                
+                let html = `
+                    <div style="margin-bottom: 20px;">
+                        <h3>User Information</h3>
+                        <p><strong>ID:</strong> ${user.id}</p>
+                        <p><strong>Name:</strong> ${user.name}</p>
+                        <p><strong>Email:</strong> ${user.email}</p>
+                        <p><strong>Joined:</strong> ${new Date(user.created_at).toLocaleString()}</p>
+                    </div>
+                    <hr style="border-color: rgba(255,255,255,0.1);">
+                    <h3>Accounts (${accounts.length})</h3>
+                `;
+                
+                for (let acc of accounts) {
+                    const transResp = await fetch(`http://localhost:5000/api/transactions/${acc.id}`);
+                    const transactions = await transResp.json();
+                    
+                    html += `
+                        <div style="margin: 15px 0; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                            <p><strong>Account ID:</strong> ${acc.id}</p>
+                            <p><strong>Type:</strong> ${acc.type}</p>
+                            <p><strong>Balance:</strong> ${acc.currency} ${acc.balance.toFixed(2)}</p>
+                            <p><strong>Transactions:</strong> ${transactions.length}</p>
+                            ${transactions.length > 0 ? `
+                                <details style="margin-top: 10px;">
+                                    <summary style="cursor: pointer; color: #0066ff;">View Transactions</summary>
+                                    <div style="margin-top: 10px;">
+                                        ${transactions.map(t => `
+                                            <div style="padding: 8px; margin: 5px 0; background: rgba(0,0,0,0.2); border-radius: 5px;">
+                                                <span style="color: ${t.type === 'credit' ? '#4ade80' : '#ff6b6b'};">
+                                                    ${t.type === 'credit' ? '+' : '-'}${acc.currency} ${Math.abs(t.amount).toFixed(2)}
+                                                </span>
+                                                - ${t.description || 'No description'}
+                                                <br><small style="color: #666;">${new Date(t.date).toLocaleString()}</small>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </details>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+                
+                document.getElementById('modalContent').innerHTML = html;
+                document.getElementById('userModal').style.display = 'block';
+            } catch (error) {
+                alert('Error loading user details');
+            }
+        }
+
+        // Edit user
+        function editUser(userId, name, email) {
+            const newName = prompt('Edit Name:', name);
+            if (newName && newName !== name) {
+                fetch(`http://localhost:5000/api/admin/user/${userId}`, {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({name: newName})
+                })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('User updated successfully!');
+                        loadUsers();
+                    } else {
+                        alert('Error updating user');
+                    }
+                });
+            }
+        }
+
+        // Delete user
+        function deleteUser(userId, name) {
+            if (confirm(`Are you sure you want to delete user "${name}"?\n\nThis will delete:\n- User account\n- All their accounts\n- All their transactions\n\nThis action cannot be undone!`)) {
+                fetch(`http://localhost:5000/api/admin/user/${userId}`, {
+                    method: 'DELETE'
+                })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('User deleted successfully!');
+                        loadUsers();
+                    } else {
+                        alert('Error deleting user');
+                    }
+                });
+            }
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('userModal').style.display = 'none';
+        }
+
+        // Load users on page load
+        loadUsers();
+    </script>
+</body>
+</html>
